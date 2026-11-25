@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Sankalp pilot</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Project Sankalp pilot</h1>
+  <p class="hint">Starter page. Replace it with the screen your user needs.</p>
+  <section>
+    <h2>Claim validation</h2>
+    <form id="claim-form">
+      <input id="claim-no" placeholder="Claim number, for example CLM-2607-02627" autocomplete="off">
+      <button type="submit">Validate claim</button>
+    </form>
+  </section>
+  <section id="claim-out" hidden>
+    <h2 id="claim-outcome">Outcome</h2>
+    <div id="claim-details"></div>
+  </section>
+  <form id="ask">
+    <input id="q" placeholder="Try: what is the expiry date of batch K2300101?" autocomplete="off">
+    <button>Ask</button>
+  </form>
+  <section id="out" hidden>
+    <h2>Answer</h2><p id="answer"></p>
+    <h2>Evidence from the data</h2><pre id="evidence"></pre>
+  </section>
+  <p id="status" class="hint"></p>
+  <section>
+    <h2>Expiry-risk monitor</h2>
+    <form id="expiry-form">
+      <input id="cnf-code" placeholder="C&F code, for example CF-N02; leave blank for all" autocomplete="off">
+      <button type="submit">Review expiry risk</button>
+    </form>
+  </section>
+  <section id="expiry-out" hidden>
+    <h2 id="expiry-summary">Expiry risks</h2>
+    <div id="expiry-list"></div>
+  </section>
+  <section>
+    <h2>Territory allocation monitor</h2>
+    <form id="allocation-form">
+      <input id="allocation-cnf" placeholder="C&F code, for example CF-N02; leave blank for all" autocomplete="off">
+      <button type="submit">Review allocation</button>
+    </form>
+  </section>
+  <section id="allocation-out" hidden>
+    <h2 id="allocation-summary">Allocation review</h2>
+    <div id="allocation-list"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
