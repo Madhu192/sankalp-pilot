@@ -70,3 +70,17 @@ def test_territory_allocation_filters_cnf():
     rec = territory_allocation("CF-N02", 10)
     assert rec["found"] is True
     assert all(item["cnf_code"] == "CF-N02" for item in rec["items"])
+
+
+def test_territory_allocation_pages_have_distinct_items_and_stable_total():
+    from agent.tools import territory_allocation
+
+    first = territory_allocation("", 10, 0)
+    second = territory_allocation("", 10, 10)
+
+    assert first["item_count"] == second["item_count"]
+    assert len(first["items"]) == len(second["items"]) == 10
+    assert first["offset"] == 0
+    assert second["offset"] == 10
+    assert first["has_more"] is True
+    assert len({(item["cnf_code"], item["sku_code"]) for item in first["items"] + second["items"]}) == 20

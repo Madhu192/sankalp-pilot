@@ -81,3 +81,17 @@ def test_territory_allocation_filter_endpoint():
     r = TestClient(app).post("/api/territory-allocation", json={"cnf_code": "CF-N02", "limit": 5})
     assert r.status_code == 200
     assert all(item["cnf_code"] == "CF-N02" for item in r.json()["items"])
+
+
+def test_territory_allocation_endpoint_supports_pagination():
+    client = TestClient(app)
+    first = client.post("/api/territory-allocation", json={"limit": 10, "offset": 0}).json()
+    second = client.post("/api/territory-allocation", json={"limit": 10, "offset": 10}).json()
+
+    assert first["item_count"] == second["item_count"]
+    assert first["offset"] == 0
+    assert second["offset"] == 10
+    assert first["has_more"] is True
+    first_keys = {(item["cnf_code"], item["sku_code"]) for item in first["items"]}
+    second_keys = {(item["cnf_code"], item["sku_code"]) for item in second["items"]}
+    assert first_keys.isdisjoint(second_keys)

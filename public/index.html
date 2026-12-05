@@ -4,54 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Sankalp pilot</title>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 <main>
-  <h1>Project Sankalp pilot</h1>
-  <p class="hint">Starter page. Replace it with the screen your user needs.</p>
-  <section>
-    <h2>Claim validation</h2>
-    <form id="claim-form">
-      <input id="claim-no" placeholder="Claim number, for example CLM-2607-02627" autocomplete="off">
-      <button type="submit">Validate claim</button>
-    </form>
-  </section>
-  <section id="claim-out" hidden>
-    <h2 id="claim-outcome">Outcome</h2>
-    <div id="claim-details"></div>
-  </section>
-  <form id="ask">
-    <input id="q" placeholder="Try: what is the expiry date of batch K2300101?" autocomplete="off">
-    <button>Ask</button>
-  </form>
-  <section id="out" hidden>
-    <h2>Answer</h2><p id="answer"></p>
-    <h2>Evidence from the data</h2><pre id="evidence"></pre>
-  </section>
-  <p id="status" class="hint"></p>
-  <section>
-    <h2>Expiry-risk monitor</h2>
-    <form id="expiry-form">
-      <input id="cnf-code" placeholder="C&F code, for example CF-N02; leave blank for all" autocomplete="off">
-      <button type="submit">Review expiry risk</button>
-    </form>
-  </section>
-  <section id="expiry-out" hidden>
-    <h2 id="expiry-summary">Expiry risks</h2>
-    <div id="expiry-list"></div>
-  </section>
-  <section>
-    <h2>Territory allocation monitor</h2>
-    <form id="allocation-form">
-      <input id="allocation-cnf" placeholder="C&F code, for example CF-N02; leave blank for all" autocomplete="off">
-      <button type="submit">Review allocation</button>
-    </form>
-  </section>
-  <section id="allocation-out" hidden>
-    <h2 id="allocation-summary">Allocation review</h2>
-    <div id="allocation-list"></div>
-  </section>
+  <header class="page-header">
+    <p class="eyebrow">DOMESTIC SUPPLY CHAIN · WEEKLY REVIEW</p>
+    <h1>Project Sankalp</h1>
+    <p class="page-intro">Evidence-led decisions for claims, expiry exposure and C&F stock allocation.</p>
+    <p class="approval-note"><strong>Human-led decisions</strong><span>Recommendations are read-only. Owners approve every claim or stock action.</span></p>
+  </header>
+
+  <p id="status" class="status-message" role="status" aria-live="polite"></p>
+
+  <div class="tool-grid">
+    <section class="tool-panel tool-panel--claims">
+      <div class="section-heading">
+        <span class="tool-index">01</span>
+        <div>
+          <h2>Claim validation</h2>
+          <p class="section-description">Check a claim against its policy window, supplied quantity and earlier matching claims. Commercial Finance makes the decision.</p>
+        </div>
+      </div>
+      <form id="claim-form">
+        <input id="claim-no" aria-label="Claim number" placeholder="Claim number, e.g. CLM-2607-02627" autocomplete="off">
+        <button type="submit">Validate claim</button>
+      </form>
+      <section id="claim-out" class="tool-result" hidden>
+        <h2 id="claim-outcome">Outcome</h2>
+        <div id="claim-details"></div>
+      </section>
+    </section>
+
+    <section class="tool-panel tool-panel--ask">
+      <div class="section-heading">
+        <span class="tool-index">02</span>
+        <div>
+          <h2>Ask about the data</h2>
+          <p class="section-description">Ask a question about a batch or the supplied records. Answers use returned evidence; missing information is called out.</p>
+        </div>
+      </div>
+      <form id="ask">
+        <input id="q" aria-label="Question" placeholder="Ask about a batch, e.g. K2300101" autocomplete="off">
+        <button type="submit">Ask</button>
+      </form>
+      <section id="out" class="tool-result" hidden>
+        <h2>Answer</h2>
+        <p id="answer"></p>
+        <h3>Evidence from the data</h3>
+        <pre id="evidence"></pre>
+      </section>
+    </section>
+
+    <section class="tool-panel tool-panel--expiry">
+      <div class="section-heading">
+        <span class="tool-index">03</span>
+        <div>
+          <h2>Expiry-risk monitor</h2>
+          <p class="section-description">Find expired batches and stock inside the 90-day review window using the latest snapshot. Supply Chain owns follow-up.</p>
+        </div>
+      </div>
+      <form id="expiry-form">
+        <input id="cnf-code" aria-label="Filter by C&F code" placeholder="C&F code; blank = all" autocomplete="off">
+        <button type="submit">Review expiry risk</button>
+      </form>
+      <section id="expiry-out" class="tool-result" hidden>
+        <h2 id="expiry-summary">Expiry risks</h2>
+        <div id="expiry-list"></div>
+        <nav id="expiry-pagination" class="pagination" aria-label="Expiry result pages" hidden>
+          <button id="expiry-prev" type="button">Previous</button>
+          <span id="expiry-page-info" aria-live="polite"></span>
+          <button id="expiry-next" type="button">Next</button>
+        </nav>
+      </section>
+    </section>
+
+    <section class="tool-panel tool-panel--allocation">
+      <div class="section-heading">
+        <span class="tool-index">04</span>
+        <div>
+          <h2>Territory allocation</h2>
+          <p class="section-description">Spot C&F/SKU stock below 1 month or above 2.5 months of cover. Demand Planning and Supply Chain review the suggested action.</p>
+        </div>
+      </div>
+      <form id="allocation-form">
+        <input id="allocation-cnf" aria-label="Filter by C&F code" placeholder="C&F code; blank = all" autocomplete="off">
+        <button type="submit">Review allocation</button>
+      </form>
+      <section id="allocation-out" class="tool-result" hidden>
+        <h2 id="allocation-summary">Allocation review</h2>
+        <div id="allocation-list"></div>
+        <nav id="allocation-pagination" class="pagination" aria-label="Allocation result pages" hidden>
+          <button id="allocation-prev" type="button">Previous</button>
+          <span id="allocation-page-info" aria-live="polite"></span>
+          <button id="allocation-next" type="button">Next</button>
+        </nav>
+      </section>
+    </section>
+  </div>
 </main>
 <script src="/app.js"></script>
 </body>

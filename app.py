@@ -28,11 +28,13 @@ class ValidateClaim(BaseModel):
 class ExpiryRequest(BaseModel):
     cnf_code: str = ""
     limit: int = 25
+    offset: int = 0
 
 
 class AllocationRequest(BaseModel):
     cnf_code: str = ""
     limit: int = 25
+    offset: int = 0
 
 
 @app.get("/api/health")
@@ -61,13 +63,13 @@ def validate_claim_endpoint(body: ValidateClaim):
 @app.post("/api/expiry-risk")
 def expiry_risk_endpoint(body: ExpiryRequest):
     """Return ranked batch expiry review items; Supply Chain approves action."""
-    return expiry_risk(body.cnf_code, body.limit)
+    return expiry_risk(body.cnf_code, body.limit, body.offset)
 
 
 @app.post("/api/territory-allocation")
 def territory_allocation_endpoint(body: AllocationRequest):
     """Draft shortage/excess review; Demand Planning and Supply Chain decide action."""
-    return territory_allocation(body.cnf_code, body.limit)
+    return territory_allocation(body.cnf_code, body.limit, body.offset)
 
 
 @app.get("/")

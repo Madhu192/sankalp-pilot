@@ -186,7 +186,7 @@ def _clean_float(value: str) -> float:
         return 0.0
 
 
-def expiry_risk(cnf_code: str = "", limit: int = 25) -> dict:
+def expiry_risk(cnf_code: str = "", limit: int = 25, offset: int = 0) -> dict:
     """Rank latest C&F batch positions by expiry horizon and PTS value."""
     from agent.rules import expiry_risk_status, parse_date
 
@@ -232,24 +232,28 @@ def expiry_risk(cnf_code: str = "", limit: int = 25) -> dict:
 
     items.sort(key=lambda x: (x["risk"]["status"] != "BLOCKED", -x["value_inr"]))
     safe_limit = max(1, min(int(limit or 25), 100))
+    safe_offset = max(0, int(offset or 0))
     return {
         "found": True,
         "outcome": "REVIEW" if items else "PASS",
         "snapshot_date": as_of.isoformat(),
         "cnf_filter": code or "ALL",
         "item_count": len(items),
-        "items": items[:safe_limit],
+        "offset": safe_offset,
+        "page_size": safe_limit,
+        "has_more": safe_offset + safe_limit < len(items),
+        "items": items[safe_offset:safe_offset + safe_limit],
         "human_action_owner": "Head of Supply Chain",
     }
 
 
 @tool
-def monitor_expiry(cnf_code: str = "", limit: int = 25) -> dict:
+def monitor_expiry(cnf_code: str = "", limit: int = 25, offset: int = 0) -> dict:
     """Rank near-expiry C&F stock from the latest snapshot; recommendations require human approval."""
-    return expiry_risk(cnf_code, limit)
+    return expiry_risk(cnf_code, limit, offset)
 
 
-def territory_allocation(cnf_code: str = "", limit: int = 25) -> dict:
+def territory_allocation(cnf_code: str = "", limit: int = 25, offset: int = 0) -> dict:
     """Rank C&F/SKU positions by stock cover using the latest snapshot."""
     from agent.rules import allocation_status, parse_date
 
@@ -303,21 +307,25 @@ def territory_allocation(cnf_code: str = "", limit: int = 25) -> dict:
     rank = {"SHORTAGE": 0, "EXCESS": 1, "NEEDS_PERSON": 2}
     items.sort(key=lambda x: (rank.get(x["allocation"]["status"], 9), -x["value_inr"]))
     safe_limit = max(1, min(int(limit or 25), 100))
+    safe_offset = max(0, int(offset or 0))
     return {
         "found": True,
         "outcome": "REVIEW" if items else "PASS",
         "snapshot_date": as_of.isoformat(),
         "cnf_filter": code or "ALL",
         "item_count": len(items),
-        "items": items[:safe_limit],
+        "offset": safe_offset,
+        "page_size": safe_limit,
+        "has_more": safe_offset + safe_limit < len(items),
+        "items": items[safe_offset:safe_offset + safe_limit],
         "human_action_owner": "Demand Planning and Supply Chain",
     }
 
 
 @tool
-def monitor_allocation(cnf_code: str = "", limit: int = 25) -> dict:
+def monitor_allocation(cnf_code: str = "", limit: int = 25, offset: int = 0) -> dict:
     """Rank C&F/SKU shortage and excess positions from the latest stock snapshot."""
-    return territory_allocation(cnf_code, limit)
+    return territory_allocation(cnf_code, limit, offset)
 
 
 TOOLS = [lookup_batch, lookup_claim, monitor_expiry, monitor_allocation, monitor_allocation]
